@@ -1,0 +1,127 @@
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding-top: 80px; /* Accounts for navbar */
+}
+
+.hero-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4rem;
+}
+
+.hero-content {
+  flex: 1;
+  max-width: 600px;
+}
+
+.greeting {
+  color: var(--accent);
+  font-family: monospace;
+  font-size: 1.125rem;
+  margin-bottom: 1rem;
+  animation: slideUp 0.8s ease-out;
+}
+
+.name {
+  font-size: clamp(3rem, 8vw, 5rem);
+  line-height: 1.1;
+  margin-bottom: 0.5rem;
+  background: linear-gradient(135deg, var(--text-primary) 0%, var(--text-secondary) 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: slideUp 0.9s ease-out;
+}
+
+.tagline {
+  font-size: clamp(1.5rem, 4vw, 2.5rem);
+  color: var(--text-secondary);
+  line-height: 1.2;
+  margin-bottom: 1.5rem;
+  animation: slideUp 1s ease-out;
+}
+
+.description {
+  font-size: 1.125rem;
+  margin-bottom: 2.5rem;
+  max-width: 500px;
+  animation: slideUp 1.1s ease-out;
+}
+
+.hero-cta {
+  display: flex;
+  gap: 1rem;
+  animation: slideUp 1.2s ease-out;
+}
+
+/* Abstract blob visual for hero */
+.hero-visual {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  animation: fadeIn 1.5s ease-out;
+}
+
+.blob-shape {
+  width: 350px;
+  height: 350px;
+  background: linear-gradient(135deg, var(--accent) 0%, #a855f7 100%);
+  border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
+  animation: morph 8s ease-in-out infinite alternate, floatBlob 6s ease-in-out infinite alternate;
+  box-shadow: var(--card-shadow);
+  opacity: 0.8;
+  filter: blur(20px);
+}
+
+@keyframes floatBlob {
+  0% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-30px) rotate(3deg); }
+  100% { transform: translateY(0px) rotate(0deg); }
+}
+
+.cursor {
+  font-weight: 300;
+  color: var(--accent);
+  animation: blink 1s step-end infinite;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+@keyframes morph {
+  0% { border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%; }
+  100% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (max-width: 900px) {
+  .hero-container {
+    flex-direction: column;
+    text-align: center;
+    justify-content: center;
+  }
+  .hero-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .description {
+    text-align: center;
+  }
+  .hero-visual {
+    display: none; /* Hide abstract blob on very small screens or make it an abstract background */
+  }
+}
